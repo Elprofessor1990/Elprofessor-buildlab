@@ -1,17 +1,23 @@
-/** Dateret status. Kandidatfunktioner må ikke fremstå som indhold i den offentlige download. */
+import issanaDownload from "./issana-download.json";
+
+/**
+ * Dateret status. Kandidatfunktioner må ikke fremstå som indhold i den offentlige download.
+ * Version, dato, link, størrelse og SHA-256 for downloaden ret ikke her: de kommer fra issana-download.json,
+ * som workflowen «ISSANA-download» skriver ud fra den nyeste release issana-mcp-vX.Y.Z med installer-EXE.
+ */
 export const releaseStatus = {
   checked: "19. november 2026",
   checkedIso: "2026-11-19",
-  downloadChecked: "19. november 2026",
-  publicVersion: "3.10.1",
-  programVersion: "3.10.1",
-  publicReleaseDate: "19. november 2026",
-  publicReleaseDateIso: "2026-11-19",
+  downloadChecked: issanaDownload.checked,
+  publicVersion: issanaDownload.version,
+  programVersion: issanaDownload.programVersion,
+  publicReleaseDate: issanaDownload.releaseDate,
+  publicReleaseDateIso: issanaDownload.releaseDateIso,
   plannedVersion: "3.10",
-  bytes: 555005300,
-  sha256: "1ec1fd5f7e0d483e181ff38e120c20ec8b660a78ce8a9d2e7d4eea3036457ae1",
-  download: "https://github.com/Elprofessor1990/Elprofessor-buildlab/releases/download/issana-mcp-v3.10.1/ISSANA-MCP-Installer-3.10.1.exe",
-  release: "https://github.com/Elprofessor1990/Elprofessor-buildlab/releases/tag/issana-mcp-v3.10.1",
+  bytes: issanaDownload.bytes,
+  sha256: issanaDownload.sha256,
+  download: issanaDownload.download,
+  release: issanaDownload.release,
 };
 
 /** Udfyld først download og filkontrol, når den særskilte opdatering er udgivet. */

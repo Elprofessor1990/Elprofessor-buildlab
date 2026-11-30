@@ -1,0 +1,66 @@
+name: ISSANA-download
+
+# Når en release med tagget issana-mcp-vX.Y.Z og en ISSANA-MCP-Installer*.exe udgives i dette repo,
+# skriver workflowen version, dato, link, størrelse og SHA-256 i src/data/issana-download.json,
+# committer til main og starter «Deploy to GitHub Pages». Boksen «Aktuel download» følger så med.
+#
+# Kan også startes i hånden (Actions → ISSANA-download → Run workflow), evt. med et bestemt tag.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Bestemt release, fx issana-mcp-v3.17.2 (tom = nyeste med installer-EXE)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: issana-download
+  cancel-in-progress: false
+
+jobs:
+  opdater:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'issana-mcp-v')
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Læs releasen og skriv issana-download.json
+        run: |
+          if [ -n "$TAG" ]; then
+            node scripts/opdater-issana-download.mjs --tag "$TAG" --wait
+          else
+            node scripts/opdater-issana-download.mjs
+          fi
+
+      - name: Commit til main og start deploy
+        run: |
+          if git diff --quiet -- src/data/issana-download.json; then
+            echo "Downloadboksen viser allerede denne release; intet at gøre." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          VERSION=$(node -p 'require("./src/data/issana-download.json").version')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/issana-download.json
+          git commit -m "ISSANA MCP $VERSION i downloadboksen" -m "Skrevet af workflowen ISSANA-download ud fra releasen ${TAG:-(nyeste)}."
+          git push origin HEAD:main
+          # Et push med GITHUB_TOKEN starter ikke andre workflows; workflow_dispatch gør.
+          gh workflow run deploy.yml --ref main
+          echo "Downloadboksen viser nu $VERSION; deploy er startet." >> "$GITHUB_STEP_SUMMARY"
