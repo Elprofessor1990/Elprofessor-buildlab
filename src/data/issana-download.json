@@ -1,0 +1,16 @@
+{
+  "version": "3.10.1",
+  "programVersion": "3.10.1",
+  "tag": "issana-mcp-v3.10.1",
+  "name": "ISSANA MCP 3.10.1 (test)",
+  "prerelease": true,
+  "releaseDate": "19. november 2026",
+  "releaseDateIso": "2026-11-19",
+  "filename": "ISSANA-MCP-Installer-3.10.1.exe",
+  "bytes": 555005300,
+  "sha256": "1ec1fd5f7e0d483e181ff38e120c20ec8b660a78ce8a9d2e7d4eea3036457ae1",
+  "download": "https://github.com/Elprofessor1990/Elprofessor-buildlab/releases/download/issana-mcp-v3.10.1/ISSANA-MCP-Installer-3.10.1.exe",
+  "release": "https://github.com/Elprofessor1990/Elprofessor-buildlab/releases/tag/issana-mcp-v3.10.1",
+  "checked": "19. november 2026",
+  "checkedIso": "2026-11-19"
+}
