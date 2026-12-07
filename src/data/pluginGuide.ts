@@ -13,6 +13,7 @@ export type PluginVideo = {
   youtubeId: string | null;
 };
 
+// Add a function video using id "funktion-<image name without .jpg>", e.g. "funktion-python".
 export const pluginVideos: PluginVideo[] = [
   {
     id: "installer",

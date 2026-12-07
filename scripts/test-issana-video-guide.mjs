@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const h = fs.readFileSync('dist/install-plugin/index.html', 'utf8');
+const ids = [...h.matchAll(/\bid="funktion-([^"]+)"/g)].map(m => m[1]);
+assert.equal(ids.length, 24);
+assert.equal(new Set(ids).size, ids.length);
+for (const id of ['python', 'csharp', 'python-revit', 'statik', 'ai-skitse', 'lca', 'energi', 'byggeplan']) assert(ids.includes(id), id);
+assert(h.indexOf('id="issana-3d"') < h.indexOf('id="funktion-statik"'));
+assert(h.includes('Statik i ISSANA 3D'));
+assert(h.includes('Kopiér forbindelsestest'));
+assert(h.includes('verified/mcp-panel.jpg'));
+assert(h.includes('verified/statik.jpg'));
+assert(!/revit-mcp-online-status.png|revit-nbs-settings.png|script-library-preview.png/.test(h));
+assert(!/<iframe[^>]+youtube/.test(h));
+for (const item of h.matchAll(/<img\b[^>]+\bsrc="\/Elprofessor-buildlab\/([^"]+)"/g)) assert(fs.existsSync('dist/' + item[1]), item[1]);
+const legacy = fs.readFileSync('dist/revit-plugin/index.html', 'utf8');
+assert(legacy.includes('/Elprofessor-buildlab/install-plugin'));
+console.log('PASS: 24 unique lessons, Statik in 3D, local images, unchanged connection test, no eager player, legacy route.');

@@ -134,3 +134,17 @@
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .ig [hidden] { display: block !important; } .ig-tabs, .ig-copy-status, .ig-button { display: none; } .ig-hero, .ig-plan-b { background: white; color: black; } .ig-hero :is(h1, p, span), .ig-plan-b :is(h3, p) { color: black; } }
+
+/* Function lessons use the guide's existing palette and stay readable on phones. */
+.ig-lesson-nav { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin: 1.15rem 0 1.65rem; }
+.ig-lesson-group { margin: 1.65rem 0; scroll-margin-top: 5rem; }
+.ig-lesson-group h4 { margin: 0 0 .65rem; }
+.ig-lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .9rem; }
+.ig-lesson { border: 1px solid #cdd5d1; background: #f9faf8; border-radius: 6px; padding: 1rem; min-width: 0; scroll-margin-top: 5rem; }
+.ig-lesson h5 { margin: .25rem 0 .45rem; color: #173b54; font-size: 1.05rem; }
+.ig-lesson p { margin: 0 0 .65rem; }
+.ig-lesson .ig-lesson-status { margin: .8rem 0 0; font-size: .79rem; color: #41584e; border-top: 1px solid #d4ded5; padding-top: .55rem; }
+.ig-statik-image { display: block; margin: 0 0 .8rem; }
+.ig-statik-image img { display: block; width: 100%; height: auto; border: 1px solid #d4ded5; border-radius: 4px; }
+.ig-script-path { border: 1px solid #cdd5d1; border-radius: 6px; background: #e7eee8; padding: 1rem 1.25rem; }
+.ig-script-path p { margin: 0 0 .6rem; }
